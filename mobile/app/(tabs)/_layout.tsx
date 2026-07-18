@@ -1,3 +1,0 @@
-import { Tabs } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-export default function TabLayout(){return <Tabs screenOptions={{tabBarActiveTintColor:'#216B47',tabBarInactiveTintColor:'#84938A',headerShown:false,tabBarStyle:{height:66,paddingTop:7,borderTopColor:'#E2E9E3'},tabBarLabelStyle:{fontSize:11,fontWeight:'600'}}}><Tabs.Screen name="index" options={{title:'Dashboard',tabBarIcon:({color})=><Ionicons size={22} name="grid-outline" color={color}/>}}/><Tabs.Screen name="explore" options={{title:'New Survey',tabBarIcon:({color})=><Ionicons size={22} name="add-circle-outline" color={color}/>}}/><Tabs.Screen name="camera" options={{title:'Camera',tabBarIcon:({color})=><Ionicons size={22} name="camera-outline" color={color}/>}}/></Tabs>}

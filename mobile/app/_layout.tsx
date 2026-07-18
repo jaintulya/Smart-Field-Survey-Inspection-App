@@ -1,4 +1,16 @@
-import { DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-export default function RootLayout(){return <ThemeProvider value={DefaultTheme}><Stack><Stack.Screen name="(tabs)" options={{headerShown:false}}/></Stack><StatusBar style="auto"/></ThemeProvider>}
+import { SurveyProvider } from '@/store/SurveyContext';
+
+export default function RootLayout() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SurveyProvider>
+        <Stack>
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="drawer" options={{ headerShown: false }} />
+        </Stack>
+      </SurveyProvider>
+    </GestureHandlerRootView>
+  );
+}

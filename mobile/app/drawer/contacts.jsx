@@ -1,0 +1,278 @@
+import { useState, useEffect } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, SectionList, RefreshControl } from 'react-native';
+import * as ExpoContacts from 'expo-contacts';
+import * as Clipboard from 'expo-clipboard';
+import { useRouter, useLocalSearchParams } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { colors, spacing, radius, typography } from '@/constants/theme';
+import { useSurvey } from '@/store/SurveyContext';
+import { SearchBar } from '@/components/SearchBar';
+import { PrimaryButton } from '@/components/PrimaryButton';
+import { EmptyState } from '@/components/EmptyState';
+
+const avatarGradients = [
+  ['#38BDF8', '#0284C7'],
+  ['#8B5CF6', '#6D28D9'],
+  ['#00C896', '#00916A'],
+  ['#F59E0B', '#D97706'],
+  ['#FB7185', '#E11D48'],
+  ['#EC4899', '#BE185D'],
+];
+
+export default function ContactsScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { source } = useLocalSearchParams();
+  const { setDraftAttachment } = useSurvey();
+  const [permission, setPermission] = useState(null);
+  const [contacts, setContacts] = useState([]);
+  const [search, setSearch] = useState('');
+  const [refreshing, setRefreshing] = useState(false);
+
+  useEffect(() => {
+    (async () => {
+      const { status } = await ExpoContacts.getPermissionsAsync();
+      setPermission(status);
+      if (status === 'granted') fetchContacts();
+    })();
+  }, []);
+
+  async function fetchContacts() {
+    setRefreshing(true);
+    try {
+      const { data } = await ExpoContacts.getContactsAsync({ sort: 'firstName' });
+      setContacts(data || []);
+    } catch (e) {}
+    setRefreshing(false);
+  }
+
+  async function askPermission() {
+    const { status } = await ExpoContacts.requestPermissionsAsync();
+    setPermission(status);
+    if (status === 'granted') fetchContacts();
+  }
+
+  async function copyNumber(phone) {
+    await Clipboard.setStringAsync(phone);
+  }
+
+  function handleUseForSurvey(name, phone) {
+    setDraftAttachment('contact', phone);
+    setDraftAttachment('contactName', name);
+    if (source === 'dashboard') router.replace('/drawer/new-survey');
+    else router.back();
+  }
+
+  const filtered = contacts.filter(c => {
+    const name = `${c.firstName || ''} ${c.lastName || ''}`.toLowerCase();
+    return name.includes(search.toLowerCase());
+  });
+
+  const sections = Array.from(new Set(filtered.map(c => {
+    const letter = (c.firstName || '?')[0].toUpperCase();
+    return /^[A-Z]$/.test(letter) ? letter : '#';
+  }))).sort().map(letter => ({
+    title: letter,
+    data: filtered.filter(c => {
+      const char = (c.firstName || '?')[0].toUpperCase();
+      return letter === '#' ? !/^[A-Z]$/.test(char) : char === letter;
+    }),
+  }));
+
+  if (!permission) return (
+    <View style={styles.center}>
+      <Text style={styles.centerText}>Loading contacts...</Text>
+    </View>
+  );
+
+  if (permission !== 'granted') return (
+    <View style={styles.center}>
+      <LinearGradient colors={['rgba(56,189,248,0.2)', 'rgba(56,189,248,0.05)']} style={styles.permIcon}>
+        <Ionicons name="people-outline" size={40} color={colors.sky} />
+      </LinearGradient>
+      <Text style={styles.permTitle}>Contacts Access Required</Text>
+      <Text style={styles.permSub}>Allow contacts access to link customer details with your surveys</Text>
+      <View style={{ marginTop: 24, width: '80%' }}>
+        <PrimaryButton title="Allow Access" onPress={askPermission} />
+      </View>
+    </View>
+  );
+
+  return (
+    <View style={styles.page}>
+      {/* Header */}
+      <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
+        <TouchableOpacity style={styles.moduleRow} onPress={() => router.push('/drawer/(tabs)')} activeOpacity={0.7}>
+          <View style={[styles.moduleIcon, { backgroundColor: colors.skyBg }]}>
+            <Ionicons name="people-outline" size={20} color={colors.sky} />
+          </View>
+          <View>
+            <Text style={styles.headerTitle}>Contacts</Text>
+            <Text style={styles.headerSub}>{contacts.length} total contacts</Text>
+          </View>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.body}>
+        {/* Search */}
+        <SearchBar value={search} onChangeText={setSearch} placeholder="Search contacts..." />
+
+        {filtered.length === 0 ? (
+          <EmptyState
+            title="No contacts found"
+            subtitle={search ? 'Try searching a different name' : 'Pull down to refresh or check your device contacts'}
+          />
+        ) : (
+          <SectionList
+            sections={sections}
+            keyExtractor={(item) => item.id || Math.random().toString()}
+            showsVerticalScrollIndicator={false}
+            stickySectionHeadersEnabled={true}
+            contentContainerStyle={{ paddingBottom: 120 }}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={fetchContacts}
+                tintColor={colors.sky}
+              />
+            }
+            renderSectionHeader={({ section }) => (
+              <View style={styles.sectionHeaderWrap}>
+                <Text style={styles.sectionHeader}>{section.title}</Text>
+              </View>
+            )}
+            renderItem={({ item }) => {
+              const name = `${item.firstName || ''} ${item.lastName || ''}`.trim() || 'Unknown';
+              const initial = (item.firstName || '?')[0].toUpperCase();
+              const phone = item.phoneNumbers?.[0]?.number;
+              const charCode = initial.charCodeAt(0) || 0;
+              const gradientIndex = charCode % avatarGradients.length;
+              const gradient = avatarGradients[gradientIndex];
+
+              return (
+                <View style={styles.contactItem}>
+                  <LinearGradient
+                    colors={gradient}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.avatar}
+                  >
+                    <Text style={styles.avatarText}>{initial}</Text>
+                  </LinearGradient>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.contactName}>{name}</Text>
+                    <Text style={styles.contactPhone}>{phone || 'No Number'}</Text>
+                  </View>
+                  <View style={styles.contactActions}>
+                    {phone ? (
+                      <>
+                        <TouchableOpacity style={styles.actionBtn} onPress={() => copyNumber(phone)} activeOpacity={0.7}>
+                          <Ionicons name="copy-outline" size={15} color={colors.textSecondary} />
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                          style={[styles.actionBtn, { backgroundColor: colors.primaryBg }]}
+                          onPress={() => handleUseForSurvey(name, phone)}
+                          activeOpacity={0.7}
+                        >
+                          <Ionicons name="add-outline" size={17} color={colors.primary} />
+                        </TouchableOpacity>
+                      </>
+                    ) : (
+                      <Text style={styles.noPhoneText}>N/A</Text>
+                    )}
+                  </View>
+                </View>
+              );
+            }}
+          />
+        )}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: colors.canvas },
+  center: {
+    flex: 1, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: colors.canvas, gap: 12, padding: spacing.lg,
+  },
+  centerText: { fontSize: 15, color: colors.textSecondary },
+  permIcon: {
+    width: 90, height: 90, borderRadius: 45,
+    alignItems: 'center', justifyContent: 'center',
+    marginBottom: 20,
+    borderWidth: 1, borderColor: colors.skyBg,
+  },
+  permTitle: { fontSize: 22, fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.5 },
+  permSub: { fontSize: 14, color: colors.textMuted, textAlign: 'center', lineHeight: 22, marginTop: 6 },
+
+  header: {
+    backgroundColor: colors.canvas,
+    paddingHorizontal: spacing.lg,
+    paddingBottom: 20,
+    borderBottomWidth: 1, borderBottomColor: colors.divider,
+  },
+  moduleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  moduleIcon: {
+    width: 44, height: 44, borderRadius: 13,
+    alignItems: 'center', justifyContent: 'center',
+  },
+  headerTitle: { fontSize: 20, fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.4 },
+  headerSub: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
+
+  body: { flex: 1, paddingHorizontal: spacing.lg, paddingTop: 16 },
+
+  sectionHeaderWrap: {
+    backgroundColor: colors.canvas,
+    paddingVertical: 6,
+    paddingLeft: 4,
+  },
+  sectionHeader: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.sky,
+    letterSpacing: 1,
+  },
+  contactItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 12,
+    borderRadius: 14,
+    backgroundColor: colors.base,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: 8,
+    gap: 12,
+  },
+  avatar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  avatarText: { color: '#FFF', fontSize: 15, fontWeight: '800' },
+  contactName: { ...typography.bodyBold, color: colors.textPrimary },
+  contactPhone: { fontSize: 13, color: colors.textSecondary, marginTop: 2 },
+  contactActions: { flexDirection: 'row', gap: 8, alignItems: 'center' },
+  actionBtn: {
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  noPhoneText: {
+    fontSize: 12,
+    color: colors.textMuted,
+    fontWeight: '600',
+    paddingRight: 8,
+  },
+});

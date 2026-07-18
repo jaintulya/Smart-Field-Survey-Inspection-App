@@ -39,13 +39,21 @@
                                          "image":  "./assets/images/splash-icon.png"
                                      }
                                  ],
-                                 [
-                                     "expo-camera",
-                                     {
-                                         "cameraPermission":  "Allow Smart Field app to use the camera."
-                                     }
-                                 ]
-                             ],
+                                  [
+                                      "expo-camera",
+                                      {
+                                          "cameraPermission":  "Allow Smart Field app to use the camera."
+                                      }
+                                  ],
+                                  [
+                                      "expo-media-library",
+                                      {
+                                          "photosPermission": "Allow Smart Field to access your photos.",
+                                          "savePhotosPermission": "Allow Smart Field to save photos.",
+                                          "isAccessMediaLocationEnabled": false
+                                      }
+                                  ]
+                              ],
                  "experiments":  {
                                      "typedRoutes":  true,
                                      "reactCompiler":  true
