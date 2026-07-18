@@ -1,0 +1,1 @@
+let surveys=[{site:'Green Valley Estate',client:'Apex Developers',priority:'High',date:'Today, 10:30 AM'},{site:'North Gate Warehouse',client:'Kumar Logistics',priority:'Medium',date:'Today, 09:15 AM'}];export const getSurveys=()=>surveys;export const addSurvey=(survey)=>{surveys=[survey,...surveys]};
