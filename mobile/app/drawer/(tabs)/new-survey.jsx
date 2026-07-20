@@ -237,7 +237,6 @@ export default function CreateSurvey() {
                         <Ionicons name={p.icon} size={22} color={priority === p.key ? '#FFF' : p.color} />
                       </View>
                       <Text style={[styles.prioKey, priority === p.key && { color: p.color }]}>{p.key}</Text>
-                      <Text style={styles.prioDesc}>{p.label}</Text>
                       {priority === p.key && (
                         <View style={[styles.prioCheck, { backgroundColor: p.color }]}>
                           <Ionicons name="checkmark" size={11} color="#FFF" />
@@ -400,11 +399,16 @@ export default function CreateSurvey() {
               />
             </>
           ) : step === 0 ? (
-            <PrimaryButton
-              title="Next"
-              onPress={() => { if (validate()) setStep(step + 1); }}
-              icon={<Ionicons name="chevron-forward" size={16} color="#FFF" />}
-            />
+            <View style={{ alignItems: 'center' }}>
+              <TouchableOpacity
+                style={styles.nextBtn}
+                onPress={() => { if (validate()) setStep(step + 1); }}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.nextBtnText}>Next</Text>
+                <Ionicons name="arrow-forward" size={16} color="#FFF" />
+              </TouchableOpacity>
+            </View>
           ) : (
             <View style={{ flexDirection: 'row', gap: 12 }}>
               <View style={{ flex: 1 }}>
@@ -490,9 +494,9 @@ const styles = StyleSheet.create({
   prioKey: { fontSize: 16, fontWeight: '700', color: colors.textPrimary, flex: 1 },
   prioDesc: { fontSize: 12, color: colors.textMuted },
   prioCheck: {
-    position: 'absolute', top: 12, right: 12,
     width: 22, height: 22, borderRadius: 11,
     alignItems: 'center', justifyContent: 'center',
+    marginLeft: 'auto', alignSelf: 'center',
   },
 
   dateCard: { marginBottom: 0 },
@@ -582,5 +586,20 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: colors.textMuted,
     fontStyle: 'italic',
+  },
+  nextBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 48,
+    height: 50,
+    borderRadius: 14,
+    backgroundColor: colors.primary,
+  },
+  nextBtnText: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#FFF',
+    letterSpacing: 0.2,
   },
 });

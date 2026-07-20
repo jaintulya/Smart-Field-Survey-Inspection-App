@@ -4,16 +4,18 @@ import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, radius, typography } from '@/constants/theme';
 import { Card } from '@/components/Card';
-
-const appSettings = [
-  { icon: 'information-circle-outline', label: 'App Version', value: '1.0.0', color: colors.primary, bg: colors.primaryBg },
-  { icon: 'person-outline',             label: 'User Account', value: 'Tulya Jain', color: colors.sky, bg: colors.skyBg },
-  { icon: 'code-slash-outline',         label: 'Project Name', value: 'Smart Field Survey', color: colors.violet, bg: colors.violetBg },
-];
+import { useSurvey } from '@/store/SurveyContext';
 
 export default function SettingsScreen() {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
+  const { profileName } = useSurvey();
+
+  const appSettings = [
+    { icon: 'information-circle-outline', label: 'App Version', value: '1.0.0', color: colors.primary, bg: colors.primaryBg },
+    { icon: 'person-outline',             label: 'User Account', value: profileName, color: colors.sky, bg: colors.skyBg },
+    { icon: 'code-slash-outline',         label: 'Project Name', value: 'Smart Field Survey', color: colors.violet, bg: colors.violetBg },
+  ];
 
   return (
     <View style={styles.page}>

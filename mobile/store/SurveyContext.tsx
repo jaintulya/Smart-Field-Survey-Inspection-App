@@ -30,6 +30,12 @@ interface SurveyContextType {
   surveys: Survey[];
   draftAttachments: DraftAttachments;
   profilePicture: string | null;
+  profileName: string;
+  profileRole: string;
+  profileBranch: string;
+  profileYear: string;
+  profileStudentId: string;
+  profileEmail: string;
   addSurvey: (survey: Omit<Survey, 'submitted'>) => void;
   updateSurvey: (index: number, updates: Partial<Survey>) => void;
   removeSurvey: (index: number) => void;
@@ -37,6 +43,12 @@ interface SurveyContextType {
   setDraftAttachment: (key: keyof DraftAttachments, value: any) => void;
   clearDraftAttachments: () => void;
   setProfilePicture: (uri: string | null) => void;
+  setProfileName: (v: string) => void;
+  setProfileRole: (v: string) => void;
+  setProfileBranch: (v: string) => void;
+  setProfileYear: (v: string) => void;
+  setProfileStudentId: (v: string) => void;
+  setProfileEmail: (v: string) => void;
 }
 
 const SurveyContext = createContext<SurveyContextType | null>(null);
@@ -45,6 +57,12 @@ export function SurveyProvider({ children }: { children: React.ReactNode }) {
   const [surveys, setSurveys] = useState<Survey[]>([...defaultSurveys]);
   const [draftAttachments, setDraftAttachmentsState] = useState<DraftAttachments>({ photo: null, location: null, contact: null, contactName: '' });
   const [profilePicture, setProfilePictureState] = useState<string | null>(null);
+  const [profileName, setProfileNameState] = useState('Tulya Jain');
+  const [profileRole, setProfileRoleState] = useState('Field Inspector');
+  const [profileBranch, setProfileBranchState] = useState('Computer Engineering');
+  const [profileYear, setProfileYearState] = useState('2nd Year');
+  const [profileStudentId, setProfileStudentIdState] = useState('CE2024008');
+  const [profileEmail, setProfileEmailState] = useState('tulya.jain@example.com');
 
   const addSurvey = useCallback((survey: Partial<Survey> & { site: string; client: string; description: string }) => {
     setSurveys(prev => [{ ...survey, submitted: survey.submitted ?? false } as Survey, ...prev]);
@@ -75,8 +93,15 @@ export function SurveyProvider({ children }: { children: React.ReactNode }) {
     setProfilePictureState(uri);
   }, []);
 
+  const setProfileName = useCallback((v: string) => setProfileNameState(v), []);
+  const setProfileRole = useCallback((v: string) => setProfileRoleState(v), []);
+  const setProfileBranch = useCallback((v: string) => setProfileBranchState(v), []);
+  const setProfileYear = useCallback((v: string) => setProfileYearState(v), []);
+  const setProfileStudentId = useCallback((v: string) => setProfileStudentIdState(v), []);
+  const setProfileEmail = useCallback((v: string) => setProfileEmailState(v), []);
+
   return (
-    <SurveyContext.Provider value={{ surveys, draftAttachments, profilePicture, addSurvey, updateSurvey, removeSurvey, clearAllSurveys, setDraftAttachment, clearDraftAttachments, setProfilePicture }}>
+    <SurveyContext.Provider value={{ surveys, draftAttachments, profilePicture, profileName, profileRole, profileBranch, profileYear, profileStudentId, profileEmail, addSurvey, updateSurvey, removeSurvey, clearAllSurveys, setDraftAttachment, clearDraftAttachments, setProfilePicture, setProfileName, setProfileRole, setProfileBranch, setProfileYear, setProfileStudentId, setProfileEmail }}>
       {children}
     </SurveyContext.Provider>
   );

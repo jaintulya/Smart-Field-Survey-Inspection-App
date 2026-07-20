@@ -71,7 +71,7 @@ export default function Dashboard() {
   const router = useRouter();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-  const { surveys, profilePicture } = useSurvey();
+  const { surveys, profilePicture, profileName } = useSurvey();
   const [refreshing, setRefreshing] = useState(false);
   const greeting = getGreeting();
 
@@ -125,12 +125,12 @@ export default function Dashboard() {
               <Text style={styles.greetingSmall}>
                 {greeting.text} {greeting.emoji}
               </Text>
-              <Text style={styles.greetingName}>Tulya Jain</Text>
+              <Text style={styles.greetingName}>{profileName}</Text>
             </View>
 
             <View style={styles.headerRight}>
               <TouchableOpacity onPress={() => router.push('/drawer/profile')}>
-                <Avatar uri={profilePicture || ''} name="Tulya Jain" size={42} showBadge />
+                <Avatar uri={profilePicture || ''} name={profileName} size={42} showBadge />
               </TouchableOpacity>
             </View>
           </View>

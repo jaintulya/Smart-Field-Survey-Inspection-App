@@ -16,7 +16,7 @@ const menu = [
 ];
 
 function CustomDrawerContent(props) {
-  const { profilePicture } = useSurvey();
+  const { profilePicture, profileName, profileRole } = useSurvey();
   const insets = useSafeAreaInsets();
 
   return (
@@ -43,10 +43,10 @@ function CustomDrawerContent(props) {
           </LinearGradient>
           <View style={styles.onlineBadge} />
         </View>
-        <Text style={styles.profileName}>Tulya Jain</Text>
+        <Text style={styles.profileName}>{profileName}</Text>
         <View style={styles.profileRoleRow}>
           <View style={styles.roleDot} />
-          <Text style={styles.profileRole}>Field Inspector</Text>
+          <Text style={styles.profileRole}>{profileRole}</Text>
         </View>
       </LinearGradient>
 
