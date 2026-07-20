@@ -1,64 +1,63 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// FIELD OS — Award-Winning Dark Design System
-// Inspired by: Linear, Vercel, Stripe, NASA Mission Control
+// FIELD OS — Pastel Light Design System
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const colors = {
-  // ── Canvas layers (3-level dark spatial depth) ──────────────────────────
-  canvas:   '#162032',   // deepest — page background
-  base:     '#1E293B',   // card backgrounds
-  surface:  '#273548',   // input bg, inner cards, elevated
-  elevated: '#334155',   // hover/active states
+  // ── Canvas layers ────────────────────────────────────────────────────────
+  canvas:   '#F0F2F5',   // page background — pastel gray
+  base:     '#FFFFFF',   // card backgrounds
+  surface:  '#F8F9FA',   // input bg, inner cards
+  elevated: '#E8ECF0',   // hover/active states
 
   // ── Signature accent ────────────────────────────────────────────────────
-  primary:      '#00C896',   // electric teal — the ONE hero accent
+  primary:      '#00C896',   // electric teal
   primaryDark:  '#00A87A',
-  primaryBg:    'rgba(0, 200, 150, 0.12)',
-  primaryGlow:  'rgba(0, 200, 150, 0.25)',
+  primaryBg:    'rgba(0, 200, 150, 0.10)',
+  primaryGlow:  'rgba(0, 200, 150, 0.18)',
 
   // ── Module identity colors ───────────────────────────────────────────────
-  violet:     '#8B5CF6',   // Camera
-  violetBg:   'rgba(139, 92, 246, 0.12)',
-  violetGlow: 'rgba(139, 92, 246, 0.25)',
+  violet:     '#8B5CF6',
+  violetBg:   'rgba(139, 92, 246, 0.10)',
+  violetGlow: 'rgba(139, 92, 246, 0.18)',
 
-  amber:     '#F59E0B',    // Location
-  amberBg:   'rgba(245, 158, 11, 0.12)',
-  amberGlow: 'rgba(245, 158, 11, 0.25)',
+  amber:     '#F59E0B',
+  amberBg:   'rgba(245, 158, 11, 0.10)',
+  amberGlow: 'rgba(245, 158, 11, 0.18)',
 
-  sky:     '#38BDF8',      // Contacts
-  skyBg:   'rgba(56, 189, 248, 0.12)',
-  skyGlow: 'rgba(56, 189, 248, 0.25)',
+  sky:     '#38BDF8',
+  skyBg:   'rgba(56, 189, 248, 0.10)',
+  skyGlow: 'rgba(56, 189, 248, 0.18)',
 
   // ── Semantic colors ──────────────────────────────────────────────────────
   success:     '#00C896',
-  successBg:   'rgba(0, 200, 150, 0.12)',
-  successGlow: 'rgba(0, 200, 150, 0.20)',
+  successBg:   'rgba(0, 200, 150, 0.10)',
+  successGlow: 'rgba(0, 200, 150, 0.15)',
 
   warning:     '#F59E0B',
-  warningBg:   'rgba(245, 158, 11, 0.12)',
-  warningGlow: 'rgba(245, 158, 11, 0.20)',
+  warningBg:   'rgba(245, 158, 11, 0.10)',
+  warningGlow: 'rgba(245, 158, 11, 0.15)',
 
   danger:     '#FB7185',
   dangerDark: '#F43F5E',
-  dangerBg:   'rgba(251, 113, 133, 0.12)',
-  dangerGlow: 'rgba(251, 113, 133, 0.25)',
+  dangerBg:   'rgba(251, 113, 133, 0.10)',
+  dangerGlow: 'rgba(251, 113, 133, 0.18)',
 
   // ── Text hierarchy ───────────────────────────────────────────────────────
-  textPrimary:   '#F0F6FF',  // near-white, canvas white
-  textSecondary: '#94A3B8',  // muted slate
-  textMuted:     '#475569',  // very muted
+  textPrimary:   '#1A202C',  // near-black
+  textSecondary: '#4A5568',  // muted gray
+  textMuted:     '#A0AEC0',  // light gray
 
   // ── UI chrome ────────────────────────────────────────────────────────────
-  border:       'rgba(255, 255, 255, 0.08)',   // subtle light-on-dark border
-  borderActive: 'rgba(0, 200, 150, 0.50)',    // teal active border
-  divider:      'rgba(255, 255, 255, 0.06)',
-  overlay:      'rgba(0, 0, 0, 0.75)',
+  border:       'rgba(0, 0, 0, 0.08)',
+  borderActive: 'rgba(0, 200, 150, 0.50)',
+  divider:      'rgba(0, 0, 0, 0.05)',
+  overlay:      'rgba(0, 0, 0, 0.40)',
 
-  // ── Legacy aliases (keep compatibility) ─────────────────────────────────
-  secondary: '#162032',
+  // ── Legacy aliases ─────────────────────────────────────────────────────
+  secondary: '#F0F2F5',
   accent:    '#8B5CF6',
-  card:      '#1E293B',
-  bg:        '#162032',
+  card:      '#FFFFFF',
+  bg:        '#F0F2F5',
 
   // ── Avatar color rotation (6 colors by letter) ───────────────────────────
   avatarColors: ['#00C896','#8B5CF6','#38BDF8','#F59E0B','#FB7185','#A78BFA'],
@@ -196,15 +195,15 @@ export const gradients = {
   qaContacts:   ['#38BDF8', '#0EA5E9', '#0284C7'] as const,
 
   // Navigation/chrome
-  dark:         ['#162032', '#1E293B'] as const,
-  hero:         ['#162032', '#1C2538'] as const,
+  dark:         ['#F0F2F5', '#FFFFFF'] as const,
+  hero:         ['#F0F2F5', '#F8F9FA'] as const,
 
   // Danger
   danger:       ['#FB7185', '#F43F5E'] as const,
 
   // Legacy aliases
   accent:       ['#8B5CF6', '#6D28D9'] as const,
-  card:         ['#1E293B', '#273548'] as const,
-  dark2:        ['#162032', '#273548'] as const,
+  card:         ['#FFFFFF', '#F8F9FA'] as const,
+  dark2:        ['#F0F2F5', '#F8F9FA'] as const,
   primaryLight: ['#00C896', '#34D399'] as const,
 } as const;

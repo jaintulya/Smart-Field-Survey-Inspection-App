@@ -23,7 +23,7 @@ function CustomDrawerContent(props) {
     <View style={[styles.drawer, { paddingTop: insets.top }]}>
       {/* Profile Header */}
       <LinearGradient
-        colors={['#1E293B', '#273548']}
+        colors={['#FFFFFF', '#F8F9FA']}
         style={styles.profileCard}
       >
         <View style={styles.profileAvatarWrap}>
@@ -50,7 +50,6 @@ function CustomDrawerContent(props) {
         </View>
       </LinearGradient>
 
-      {/* Divider */}
       <View style={styles.divider} />
 
       {/* Menu */}
@@ -60,12 +59,12 @@ function CustomDrawerContent(props) {
           return (
             <TouchableOpacity
               key={item.name}
-              style={[styles.menuItem, focused && { backgroundColor: `${item.color}18` }]}
+              style={[styles.menuItem, focused && { backgroundColor: `${item.color}12`, borderColor: item.color }]}
               onPress={() => props.navigation.navigate(item.name)}
               activeOpacity={0.7}
             >
               {focused && <View style={[styles.menuAccentBar, { backgroundColor: item.color }]} />}
-              <View style={[styles.menuIconWrap, { backgroundColor: item.bg }]}>
+              <View style={[styles.menuIconWrap, focused && { backgroundColor: item.bg }]}>
                 <Ionicons
                   name={focused ? item.iconActive : item.icon}
                   size={19}
@@ -75,6 +74,7 @@ function CustomDrawerContent(props) {
               <Text style={[styles.menuLabel, focused && { color: item.color, fontWeight: '700' }]}>
                 {item.label}
               </Text>
+              {focused && <Ionicons name="chevron-forward" size={14} color={item.color} />}
             </TouchableOpacity>
           );
         })}
@@ -98,12 +98,12 @@ export default function DrawerLayout() {
         drawerStyle: {
           width: 288,
           backgroundColor: 'transparent',
-          borderTopRightRadius: 24,
-          borderBottomRightRadius: 24,
+          borderTopRightRadius: 28,
+          borderBottomRightRadius: 28,
           overflow: 'hidden',
         },
         drawerType: 'front',
-        overlayColor: 'rgba(22,32,50,0.75)',
+        overlayColor: 'rgba(0,0,0,0.35)',
       }}
     >
       <Drawer.Screen name="(tabs)" />
@@ -121,12 +121,14 @@ export default function DrawerLayout() {
 const styles = StyleSheet.create({
   drawer: {
     flex: 1,
-    backgroundColor: '#0C1117',
+    backgroundColor: colors.canvas,
   },
   profileCard: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.xl,
     paddingBottom: spacing.xl,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.divider,
   },
   profileAvatarWrap: {
     position: 'relative',
@@ -140,6 +142,11 @@ const styles = StyleSheet.create({
     padding: 2.5,
     alignItems: 'center',
     justifyContent: 'center',
+    shadowColor: colors.primary,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    elevation: 6,
   },
   profileAvatarInner: {
     width: 67,
@@ -166,11 +173,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: colors.primary,
     borderWidth: 2.5,
-    borderColor: '#0C1117',
+    borderColor: colors.canvas,
     shadowColor: colors.primary,
     shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 6,
+    shadowOpacity: 0.6,
+    shadowRadius: 4,
     elevation: 4,
   },
   profileName: {
@@ -216,6 +223,8 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     position: 'relative',
     gap: 12,
+    borderWidth: 1,
+    borderColor: 'transparent',
   },
   menuAccentBar: {
     position: 'absolute',

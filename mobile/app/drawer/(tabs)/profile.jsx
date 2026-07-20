@@ -4,6 +4,7 @@ import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Alert } from 'rea
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 import { colors, spacing, radius, typography, gradients } from '@/constants/theme';
 import { useSurvey } from '@/store/SurveyContext';
 import { Avatar } from '@/components/Avatar';
@@ -18,6 +19,7 @@ const details = [
 ];
 
 export default function ProfileScreen() {
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { profilePicture, setProfilePicture, surveys } = useSurvey();
   const [pic, setPic] = useState(profilePicture || '');
@@ -50,7 +52,15 @@ export default function ProfileScreen() {
   }
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={[styles.content, { paddingTop: insets.top + 20 }]} showsVerticalScrollIndicator={false}>
+    <View style={styles.page}>
+      {/* Header */}
+      <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
+        <TouchableOpacity style={styles.hamburgerBtn} onPress={() => navigation.openDrawer()}>
+          <Ionicons name="menu-outline" size={22} color={colors.textPrimary} />
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Profile</Text>
+      </View>
+      <ScrollView contentContainerStyle={[styles.content, { paddingTop: 20 }]} showsVerticalScrollIndicator={false}>
       {/* Hero */}
       <View style={styles.hero}>
         {/* Background glow */}
@@ -123,11 +133,33 @@ export default function ProfileScreen() {
 
       <View style={{ height: 160 }} />
     </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.canvas },
+  header: {
+    backgroundColor: colors.canvas,
+    paddingHorizontal: spacing.lg,
+    paddingBottom: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.divider,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  hamburgerBtn: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerTitle: { fontSize: 20, fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.4 },
   content: { paddingHorizontal: spacing.lg },
 
   hero: {

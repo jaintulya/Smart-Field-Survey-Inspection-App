@@ -11,10 +11,12 @@ import { EmptyState } from '@/components/EmptyState';
 import { ConfirmationModal } from '@/components/ConfirmationModal';
 
 const FILTERS = [
-  { key: 'All',    color: colors.textSecondary },
-  { key: 'High',   color: colors.danger },
-  { key: 'Medium', color: colors.amber },
-  { key: 'Low',    color: colors.primary },
+  { key: 'All',       color: colors.textSecondary },
+  { key: 'Draft',     color: colors.amber },
+  { key: 'Submitted', color: colors.primary },
+  { key: 'High',      color: colors.danger },
+  { key: 'Medium',    color: colors.amber },
+  { key: 'Low',       color: colors.primary },
 ];
 
 export default function HistoryScreen() {
@@ -31,7 +33,11 @@ export default function HistoryScreen() {
 
   const filtered = surveys.filter(s => {
     const matchSearch = s.site.toLowerCase().includes(search.toLowerCase()) || s.client.toLowerCase().includes(search.toLowerCase());
-    const matchFilter = filter === 'All' || s.priority === filter;
+    let matchFilter;
+    if (filter === 'All') matchFilter = true;
+    else if (filter === 'Draft') matchFilter = !s.submitted;
+    else if (filter === 'Submitted') matchFilter = s.submitted;
+    else matchFilter = s.priority === filter;
     return matchSearch && matchFilter;
   });
 

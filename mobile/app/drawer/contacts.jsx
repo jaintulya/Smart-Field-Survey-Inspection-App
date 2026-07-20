@@ -6,6 +6,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 import { colors, spacing, radius, typography } from '@/constants/theme';
 import { useSurvey } from '@/store/SurveyContext';
 import { SearchBar } from '@/components/SearchBar';
@@ -23,6 +24,7 @@ const avatarGradients = [
 
 export default function ContactsScreen() {
   const router = useRouter();
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { source } = useLocalSearchParams();
   const { setDraftAttachment } = useSurvey();
@@ -104,7 +106,10 @@ export default function ContactsScreen() {
     <View style={styles.page}>
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
-        <TouchableOpacity style={styles.moduleRow} onPress={() => router.push('/drawer/(tabs)')} activeOpacity={0.7}>
+        <TouchableOpacity style={styles.hamburgerBtn} onPress={() => navigation.openDrawer()}>
+          <Ionicons name="menu-outline" size={22} color={colors.textPrimary} />
+        </TouchableOpacity>
+        <View style={styles.moduleRow}>
           <View style={[styles.moduleIcon, { backgroundColor: colors.skyBg }]}>
             <Ionicons name="people-outline" size={20} color={colors.sky} />
           </View>
@@ -112,7 +117,7 @@ export default function ContactsScreen() {
             <Text style={styles.headerTitle}>Contacts</Text>
             <Text style={styles.headerSub}>{contacts.length} total contacts</Text>
           </View>
-        </TouchableOpacity>
+        </View>
       </View>
 
       <View style={styles.body}>
@@ -214,8 +219,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingBottom: 20,
     borderBottomWidth: 1, borderBottomColor: colors.divider,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
   },
-  moduleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  hamburgerBtn: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  moduleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1 },
   moduleIcon: {
     width: 44, height: 44, borderRadius: 13,
     alignItems: 'center', justifyContent: 'center',

@@ -5,6 +5,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 import { colors, spacing, radius, typography, gradients } from '@/constants/theme';
 import { useSurvey } from '@/store/SurveyContext';
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -12,6 +13,7 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 export default function CameraScreen() {
   const cameraRef = useRef(null);
   const router = useRouter();
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { source } = useLocalSearchParams();
   const { setDraftAttachment } = useSurvey();
@@ -102,8 +104,8 @@ export default function CameraScreen() {
 
       {/* Top bar */}
       <View style={[styles.topBar, { paddingTop: insets.top + 12 }]}>
-        <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
-          <Ionicons name="close" size={22} color="#FFF" />
+        <TouchableOpacity style={styles.closeBtn} onPress={() => navigation.openDrawer()}>
+          <Ionicons name="menu-outline" size={22} color="#FFF" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.moduleLabel} onPress={() => router.push('/drawer/(tabs)')} activeOpacity={0.7}>
           <Ionicons name="camera-outline" size={14} color={colors.violet} />
@@ -120,7 +122,7 @@ export default function CameraScreen() {
         <Text style={styles.captureHint}>Tap to capture</Text>
         <TouchableOpacity style={styles.captureBtn} onPress={takePhoto} activeOpacity={0.85}>
           <View style={styles.captureOuter}>
-            <LinearGradient colors={gradients.primary} style={styles.captureInner} />
+            <View style={styles.captureInner} />
           </View>
         </TouchableOpacity>
       </LinearGradient>
@@ -180,6 +182,7 @@ const styles = StyleSheet.create({
   },
   captureInner: {
     width: 62, height: 62, borderRadius: 31,
+    backgroundColor: '#FFFFFF',
   },
 
   // Preview

@@ -30,20 +30,22 @@ export function ConfirmationModal({
           <Text style={styles.message}>{message}</Text>
 
           <View style={styles.actions}>
-            <PrimaryButton
-              title={cancelLabel}
-              onPress={onCancel}
-              variant="outline"
-              style={{ flex: 1, height: 46 }}
-              fullWidth={false}
-            />
-            <PrimaryButton
-              title={confirmLabel}
-              onPress={onConfirm}
-              variant={isDanger ? 'danger' : 'primary'}
-              style={{ flex: 1, height: 46 }}
-              fullWidth={false}
-            />
+            <View style={{ flex: 1 }}>
+              <PrimaryButton
+                title={cancelLabel}
+                onPress={onCancel}
+                variant="outline"
+                size="sm"
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <PrimaryButton
+                title={confirmLabel}
+                onPress={onConfirm}
+                variant={isDanger ? 'danger' : 'primary'}
+                size="sm"
+              />
+            </View>
           </View>
         </Pressable>
       </Pressable>

@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, radius, typography } from '@/constants/theme';
 import { Card } from '@/components/Card';
@@ -11,13 +12,17 @@ const appSettings = [
 ];
 
 export default function SettingsScreen() {
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
 
   return (
     <View style={styles.page}>
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
-        <TouchableOpacity style={styles.moduleRow} onPress={() => router.push('/drawer/(tabs)')} activeOpacity={0.7}>
+        <TouchableOpacity style={styles.hamburgerBtn} onPress={() => navigation.openDrawer()}>
+          <Ionicons name="menu-outline" size={22} color={colors.textPrimary} />
+        </TouchableOpacity>
+        <View style={styles.moduleRow}>
           <View style={[styles.moduleIcon, { backgroundColor: 'rgba(100,116,139,0.12)' }]}>
             <Ionicons name="settings-outline" size={20} color={colors.textSecondary} />
           </View>
@@ -25,7 +30,7 @@ export default function SettingsScreen() {
             <Text style={styles.headerTitle}>Settings</Text>
             <Text style={styles.headerSub}>App details & configuration</Text>
           </View>
-        </TouchableOpacity>
+        </View>
       </View>
 
       <View style={styles.body}>
@@ -58,8 +63,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingBottom: 20,
     borderBottomWidth: 1, borderBottomColor: colors.divider,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
   },
-  moduleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  hamburgerBtn: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  moduleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1 },
   moduleIcon: {
     width: 44, height: 44, borderRadius: 13,
     alignItems: 'center', justifyContent: 'center',

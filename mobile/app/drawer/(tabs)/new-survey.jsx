@@ -35,7 +35,6 @@ export default function CreateSurvey() {
   const [showPreview, setShowPreview] = useState(false);
 
   useFocusEffect(() => {
-    setStep(0);
     setShowPreview(false);
     if (draftAttachments.photo) setPhoto(draftAttachments.photo);
     if (draftAttachments.location) setLocation(draftAttachments.location);
@@ -68,6 +67,7 @@ export default function CreateSurvey() {
     });
     setSite(''); setClient(''); setDescription(''); setPriority('Medium'); setErrors({});
     setPhoto(''); setLocation(null); setContact(''); setContactName('');
+    setStep(0); setShowPreview(false);
     clearDraftAttachments();
     router.replace('/drawer/(tabs)/history');
   }
@@ -82,6 +82,7 @@ export default function CreateSurvey() {
     });
     setSite(''); setClient(''); setDescription(''); setPriority('Medium'); setErrors({});
     setPhoto(''); setLocation(null); setContact(''); setContactName('');
+    setStep(0); setShowPreview(false);
     clearDraftAttachments();
     router.replace('/drawer/(tabs)/history');
   }
@@ -348,65 +349,52 @@ export default function CreateSurvey() {
         <View style={styles.footerBtns}>
           {showPreview ? (
             <>
-              <PrimaryButton
-                title="Edit"
-                onPress={() => setShowPreview(false)}
-                variant="outline"
-                fullWidth={false}
-                style={{ flex: 1 }}
-                icon={<Ionicons name="create-outline" size={16} color={colors.primary} />}
-              />
-              <PrimaryButton
-                title="Save Draft"
-                onPress={saveDraft}
-                fullWidth={false}
-                style={{ flex: 1 }}
-                variant="outline"
-                icon={<Ionicons name="bookmark-outline" size={16} color={colors.primary} />}
-              />
+              <View style={{ flexDirection: 'row', gap: 12 }}>
+                <PrimaryButton
+                  title="Edit"
+                  onPress={() => setShowPreview(false)}
+                  variant="outline"
+                  style={{ flex: 1 }}
+                  icon={<Ionicons name="create-outline" size={16} color={colors.primary} />}
+                />
+                <PrimaryButton
+                  title="Save Draft"
+                  onPress={saveDraft}
+                  style={{ flex: 1 }}
+                  variant="outline"
+                  icon={<Ionicons name="bookmark-outline" size={16} color={colors.primary} />}
+                />
+              </View>
               <PrimaryButton
                 title="Submit"
                 onPress={saveAndSubmit}
-                fullWidth={false}
-                style={{ flex: 1 }}
                 icon={<Ionicons name="checkmark-circle-outline" size={16} color="#FFF" />}
               />
             </>
           ) : step === 0 ? (
-            <>
-              {step > 0 && (
+            <PrimaryButton
+              title="Next"
+              onPress={() => { if (validate()) setStep(step + 1); }}
+              icon={<Ionicons name="chevron-forward" size={16} color="#FFF" />}
+            />
+          ) : (
+            <View style={{ flexDirection: 'row', gap: 12 }}>
+              <View style={{ flex: 1 }}>
                 <PrimaryButton
                   title="Back"
                   onPress={() => setStep(step - 1)}
                   variant="outline"
-                  fullWidth={false}
-                  style={{ flex: 1 }}
                   icon={<Ionicons name="chevron-back" size={16} color={colors.primary} />}
                 />
-              )}
-              <PrimaryButton
-                title="Next"
-                onPress={() => { if (validate()) setStep(step + 1); }}
-                icon={<Ionicons name="chevron-forward" size={16} color="#FFF" />}
-              />
-            </>
-          ) : (
-            <>
-              <PrimaryButton
-                title="Back"
-                onPress={() => setStep(step - 1)}
-                variant="outline"
-                fullWidth={false}
-                style={{ flex: 1 }}
-                icon={<Ionicons name="chevron-back" size={16} color={colors.primary} />}
-              />
-              <PrimaryButton
-                title="Submit"
-                onPress={() => { if (validate()) setShowPreview(true); }}
-                style={{ flex: 1 }}
-                icon={<Ionicons name="checkmark-circle-outline" size={16} color="#FFF" />}
-              />
-            </>
+              </View>
+              <View style={{ flex: 1 }}>
+                <PrimaryButton
+                  title="Submit"
+                  onPress={() => { if (validate()) setShowPreview(true); }}
+                  icon={<Ionicons name="checkmark-circle-outline" size={16} color="#FFF" />}
+                />
+              </View>
+            </View>
           )}
         </View>
       </View>
@@ -522,7 +510,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.divider,
   },
-  footerBtns: { flexDirection: 'row', gap: 12 },
+  footerBtns: { flexDirection: 'column', gap: 12 },
 
   previewContainer: { gap: 12 },
   previewCard: {

@@ -15,10 +15,11 @@ export default function TabLayout() {
           fontSize: 10,
           fontWeight: '700',
           letterSpacing: 0.3,
-          marginBottom: 2,
+          marginTop: 4,
+          paddingBottom: 2,
         },
         tabBarItemStyle: {
-          paddingTop: 2,
+          paddingTop: 6,
         },
       }}
     >

@@ -46,8 +46,8 @@ export function SurveyProvider({ children }: { children: React.ReactNode }) {
   const [draftAttachments, setDraftAttachmentsState] = useState<DraftAttachments>({ photo: null, location: null, contact: null, contactName: '' });
   const [profilePicture, setProfilePictureState] = useState<string | null>(null);
 
-  const addSurvey = useCallback((survey: Omit<Survey, 'submitted'>) => {
-    setSurveys(prev => [{ ...survey, submitted: false } as Survey, ...prev]);
+  const addSurvey = useCallback((survey: Partial<Survey> & { site: string; client: string; description: string }) => {
+    setSurveys(prev => [{ ...survey, submitted: survey.submitted ?? false } as Survey, ...prev]);
     clearDraftAttachments();
   }, []);
 
