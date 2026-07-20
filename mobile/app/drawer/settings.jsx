@@ -23,7 +23,7 @@ export default function SettingsScreen() {
       <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
         <View style={styles.moduleRow}>
           <TouchableOpacity onPress={() => navigation.openDrawer()} activeOpacity={0.7}>
-            <View style={[styles.moduleIcon, { backgroundColor: 'rgba(100,116,139,0.12)', width: 48, height: 48, borderRadius: 14 }]}>
+            <View style={[styles.moduleIcon, { backgroundColor: colors.primaryBg, width: 48, height: 48, borderRadius: 14 }]}>
               <Ionicons name="settings-outline" size={24} color={colors.textSecondary} />
             </View>
           </TouchableOpacity>

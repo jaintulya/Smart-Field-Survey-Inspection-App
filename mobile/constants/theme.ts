@@ -1,66 +1,69 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// FIELD OS — Pastel Light Design System
+// FIELD OS — Enterprise Design System
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const colors = {
   // ── Canvas layers ────────────────────────────────────────────────────────
-  canvas:   '#F0F2F5',   // page background — pastel gray
-  base:     '#FFFFFF',   // card backgrounds
-  surface:  '#F8F9FA',   // input bg, inner cards
-  elevated: '#E8ECF0',   // hover/active states
+  canvas:   '#F8F7F4',   // bright warm off-white page background
+  base:     '#FFFFFF',   // card backgrounds — pure white
+  surface:  '#FFFFFF',   // input bg, inner cards
+  elevated: '#F3F1EE',   // hover/active states
 
   // ── Signature accent ────────────────────────────────────────────────────
-  primary:      '#00C896',   // electric teal
-  primaryDark:  '#00A87A',
-  primaryBg:    'rgba(0, 200, 150, 0.10)',
-  primaryGlow:  'rgba(0, 200, 150, 0.18)',
+  primary:      '#2F3B45',   // dark charcoal — main brand
+  primaryDark:  '#1F2933',
+  primaryBg:    'rgba(47, 59, 69, 0.06)',
+  primaryGlow:  'rgba(47, 59, 69, 0.10)',
+
+  accent:     '#DC6B3E',   // vibrant copper-orange — highlights & icons
+  accentBg:   'rgba(220, 107, 62, 0.10)',
+  accentGlow: 'rgba(220, 107, 62, 0.18)',
 
   // ── Module identity colors ───────────────────────────────────────────────
-  violet:     '#8B5CF6',
-  violetBg:   'rgba(139, 92, 246, 0.10)',
-  violetGlow: 'rgba(139, 92, 246, 0.18)',
+  violet:     '#8B6FB8',
+  violetBg:   'rgba(139, 111, 184, 0.10)',
+  violetGlow: 'rgba(139, 111, 184, 0.18)',
 
-  amber:     '#F59E0B',
-  amberBg:   'rgba(245, 158, 11, 0.10)',
-  amberGlow: 'rgba(245, 158, 11, 0.18)',
+  amber:     '#D99A2E',
+  amberBg:   'rgba(217, 154, 46, 0.10)',
+  amberGlow: 'rgba(217, 154, 46, 0.18)',
 
-  sky:     '#38BDF8',
-  skyBg:   'rgba(56, 189, 248, 0.10)',
-  skyGlow: 'rgba(56, 189, 248, 0.18)',
+  sky:       '#5A99C4',
+  skyBg:     'rgba(90, 153, 196, 0.10)',
+  skyGlow:   'rgba(90, 153, 196, 0.18)',
 
   // ── Semantic colors ──────────────────────────────────────────────────────
-  success:     '#00C896',
-  successBg:   'rgba(0, 200, 150, 0.10)',
-  successGlow: 'rgba(0, 200, 150, 0.15)',
+  success:     '#5AAA6E',
+  successBg:   'rgba(90, 170, 110, 0.10)',
+  successGlow: 'rgba(90, 170, 110, 0.16)',
 
-  warning:     '#F59E0B',
-  warningBg:   'rgba(245, 158, 11, 0.10)',
-  warningGlow: 'rgba(245, 158, 11, 0.15)',
+  warning:     '#D99A2E',
+  warningBg:   'rgba(217, 154, 46, 0.10)',
+  warningGlow: 'rgba(217, 154, 46, 0.16)',
 
-  danger:     '#FB7185',
-  dangerDark: '#F43F5E',
-  dangerBg:   'rgba(251, 113, 133, 0.10)',
-  dangerGlow: 'rgba(251, 113, 133, 0.18)',
+  danger:     '#D95C5C',
+  dangerDark: '#BC4646',
+  dangerBg:   'rgba(217, 92, 92, 0.10)',
+  dangerGlow: 'rgba(217, 92, 92, 0.18)',
 
   // ── Text hierarchy ───────────────────────────────────────────────────────
-  textPrimary:   '#1A202C',  // near-black
-  textSecondary: '#4A5568',  // muted gray
-  textMuted:     '#A0AEC0',  // light gray
+  textPrimary:   '#1A232E',
+  textSecondary: '#6B7280',
+  textMuted:     '#9CA3AF',
 
   // ── UI chrome ────────────────────────────────────────────────────────────
-  border:       'rgba(0, 0, 0, 0.08)',
-  borderActive: 'rgba(0, 200, 150, 0.50)',
-  divider:      'rgba(0, 0, 0, 0.05)',
-  overlay:      'rgba(0, 0, 0, 0.40)',
+  border:       '#E5E0D6',
+  borderActive: '#DC6B3E',
+  divider:      '#EBE6DC',
+  overlay:      'rgba(0, 0, 0, 0.35)',
 
   // ── Legacy aliases ─────────────────────────────────────────────────────
-  secondary: '#F0F2F5',
-  accent:    '#8B5CF6',
+  secondary: '#F8F7F4',
   card:      '#FFFFFF',
-  bg:        '#F0F2F5',
+  bg:        '#F8F7F4',
 
-  // ── Avatar color rotation (6 colors by letter) ───────────────────────────
-  avatarColors: ['#00C896','#8B5CF6','#38BDF8','#F59E0B','#FB7185','#A78BFA'],
+  // ── Avatar color rotation ────────────────────────────────────────────────
+  avatarColors: ['#DC6B3E','#5AAA6E','#5A99C4','#8B6FB8','#D99A2E','#6B7280'],
 } as const;
 
 // ── Make Colors alias available for legacy imports ─────────────────────────
@@ -137,40 +140,40 @@ export const shadows = {
     elevation: 8,
   },
   // Colored glow shadows
-  teal: {
-    shadowColor: '#00C896',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
-    shadowRadius: 16,
-    elevation: 6,
-  },
-  violet: {
-    shadowColor: '#8B5CF6',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
-    shadowRadius: 16,
-    elevation: 6,
-  },
-  amber: {
-    shadowColor: '#F59E0B',
+  accent: {
+    shadowColor: '#DC6B3E',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
-    shadowRadius: 14,
-    elevation: 5,
+    shadowRadius: 12,
+    elevation: 4,
+  },
+  violet: {
+    shadowColor: '#8B6FB8',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 12,
+    elevation: 4,
+  },
+  amber: {
+    shadowColor: '#D99A2E',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 12,
+    elevation: 4,
   },
   rose: {
-    shadowColor: '#FB7185',
+    shadowColor: '#D95C5C',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
-    shadowRadius: 16,
-    elevation: 6,
+    shadowOpacity: 0.3,
+    shadowRadius: 12,
+    elevation: 4,
   },
   xl: {
-    shadowColor: '#00C896',
+    shadowColor: '#2F3B45',
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 20,
-    elevation: 10,
+    shadowOpacity: 0.2,
+    shadowRadius: 16,
+    elevation: 6,
   },
 } as const;
 
@@ -179,31 +182,34 @@ export const shadows = {
 // ─────────────────────────────────────────────────────────────────────────────
 export const gradients = {
   // Primary brand
-  primary:      ['#00C896', '#00A87A'] as const,
-  primaryDeep:  ['#00D4A4', '#00916A'] as const,
+  primary:      ['#2F3B45', '#1F2933'] as const,
+  primaryDeep:  ['#1F2933', '#141C24'] as const,
 
   // Module identities
-  camera:       ['#8B5CF6', '#6D28D9'] as const,
-  location:     ['#F59E0B', '#D97706'] as const,
-  contacts:     ['#38BDF8', '#0284C7'] as const,
-  clipboard:    ['#00C896', '#0891B2'] as const,
+  camera:       ['#8B6FB8', '#6B4E96'] as const,
+  location:     ['#D99A2E', '#B87D20'] as const,
+  contacts:     ['#5A99C4', '#3E78A0'] as const,
+  clipboard:    ['#DC6B3E', '#B8532E'] as const,
 
   // Dashboard quick actions (full-bleed)
-  qaSurvey:     ['#00C896', '#059669', '#047857'] as const,
-  qaCamera:     ['#8B5CF6', '#7C3AED', '#6D28D9'] as const,
-  qaLocation:   ['#F59E0B', '#D97706', '#B45309'] as const,
-  qaContacts:   ['#38BDF8', '#0EA5E9', '#0284C7'] as const,
+  qaSurvey:     ['#DC6B3E', '#B8532E', '#96401E'] as const,
+  qaCamera:     ['#8B6FB8', '#6B4E96', '#503572'] as const,
+  qaLocation:   ['#D99A2E', '#B87D20', '#966214'] as const,
+  qaContacts:   ['#5A99C4', '#3E78A0', '#285A7A'] as const,
 
   // Navigation/chrome
-  dark:         ['#F0F2F5', '#FFFFFF'] as const,
-  hero:         ['#F0F2F5', '#F8F9FA'] as const,
+  dark:         ['#F8F7F4', '#FFFFFF'] as const,
+  hero:         ['#F8F7F4', '#F3F1EE'] as const,
 
   // Danger
-  danger:       ['#FB7185', '#F43F5E'] as const,
+  danger:       ['#D95C5C', '#BC4646'] as const,
+
+  // Success
+  success:      ['#5AAA6E', '#429058'] as const,
 
   // Legacy aliases
-  accent:       ['#8B5CF6', '#6D28D9'] as const,
-  card:         ['#FFFFFF', '#F8F9FA'] as const,
-  dark2:        ['#F0F2F5', '#F8F9FA'] as const,
-  primaryLight: ['#00C896', '#34D399'] as const,
+  accent:       ['#DC6B3E', '#B8532E'] as const,
+  card:         ['#FFFFFF', '#F3F1EE'] as const,
+  dark2:        ['#F8F7F4', '#FFFFFF'] as const,
+  primaryLight: ['#2F3B45', '#4A5A6A'] as const,
 } as const;

@@ -12,7 +12,7 @@ const menu = [
   { name: 'contacts',  label: 'Contacts',    icon: 'people-outline',    iconActive: 'people',         color: colors.sky,      bg: colors.skyBg },
   { name: 'location',  label: 'Location',    icon: 'map-outline',       iconActive: 'map',            color: colors.amber,    bg: colors.amberBg },
   { name: 'clipboard', label: 'Clipboard',   icon: 'clipboard-outline', iconActive: 'clipboard',      color: colors.primary,  bg: colors.primaryBg },
-  { name: 'settings',  label: 'Settings',    icon: 'settings-outline',  iconActive: 'settings',       color: colors.textSecondary, bg: 'rgba(100,116,139,0.12)' },
+  { name: 'settings',  label: 'Settings',    icon: 'settings-outline',  iconActive: 'settings',       color: colors.textSecondary, bg: 'rgba(107,114,128,0.10)' },
 ];
 
 function CustomDrawerContent(props) {
@@ -23,19 +23,19 @@ function CustomDrawerContent(props) {
     <View style={[styles.drawer, { paddingTop: insets.top }]}>
       {/* Profile Header */}
       <LinearGradient
-        colors={['#FFFFFF', '#F8F9FA']}
+        colors={['#FFFCF8', '#F5F2EC']}
         style={styles.profileCard}
       >
         <View style={styles.profileAvatarWrap}>
           <LinearGradient
-            colors={['#00C896', '#8B5CF6']}
+            colors={['#DC6B3E', '#8B6FB8']}
             style={styles.profileRing}
           >
             <View style={styles.profileAvatarInner}>
               {profilePicture ? (
                 <Image source={{ uri: profilePicture }} style={styles.profileImage} />
               ) : (
-                <LinearGradient colors={['#00C896', '#0891B2']} style={styles.profilePlaceholder}>
+                <LinearGradient colors={['#DC6B3E', '#5A99C4']} style={styles.profilePlaceholder}>
                   <Text style={styles.profileInitials}>TJ</Text>
                 </LinearGradient>
               )}

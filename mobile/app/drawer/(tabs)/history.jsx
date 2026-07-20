@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
     width: 38, height: 38, borderRadius: 12,
     backgroundColor: colors.dangerBg,
     alignItems: 'center', justifyContent: 'center',
-    borderWidth: 1, borderColor: 'rgba(251,113,133,0.2)',
+    borderWidth: 1,     borderColor: colors.dangerBg,
   },
 
   body: { flex: 1, paddingHorizontal: spacing.lg, paddingTop: 16 },

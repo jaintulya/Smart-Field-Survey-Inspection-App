@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     top: 0, left: -40, right: -40,
     height: 180,
     borderRadius: 120,
-    backgroundColor: 'rgba(0, 200, 150, 0.06)',
+    backgroundColor: 'rgba(220, 107, 62, 0.07)',
     transform: [{ scaleX: 1.3 }],
   },
   avatarWrap: { position: 'relative', marginBottom: 16 },

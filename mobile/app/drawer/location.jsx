@@ -64,7 +64,7 @@ export default function LocationScreen() {
 
   if (!permission.granted) return (
     <View style={styles.center}>
-      <LinearGradient colors={['rgba(245,158,11,0.2)', 'rgba(245,158,11,0.05)']} style={styles.permIcon}>
+      <LinearGradient colors={[colors.amberGlow, colors.amberBg]} style={styles.permIcon}>
         <Ionicons name="navigate-outline" size={40} color={colors.amber} />
       </LinearGradient>
       <Text style={styles.permTitle}>Location Access Required</Text>

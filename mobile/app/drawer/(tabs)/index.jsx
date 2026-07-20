@@ -2,11 +2,10 @@ import { useCallback, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, RefreshControl, Pressable } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useNavigation } from '@react-navigation/native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { colors, spacing, radius, typography, gradients } from '@/constants/theme';
+import { colors, spacing, radius, typography } from '@/constants/theme';
 import { useSurvey } from '@/store/SurveyContext';
 import { Avatar } from '@/components/Avatar';
 import { SurveyCard } from '@/components/SurveyCard';
@@ -22,7 +21,7 @@ function getGreeting() {
   return { text: 'Good Evening', emoji: '🌙' };
 }
 
-function QuickActionCard({ label, icon, gradient, onPress }) {
+function QuickActionCard({ label, icon, bg, iconColor, labelColor, onPress }) {
   const scale = useSharedValue(1);
   const animStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -35,22 +34,15 @@ function QuickActionCard({ label, icon, gradient, onPress }) {
       onPressIn={() => { scale.value = withSpring(0.94, { damping: 14, stiffness: 350 }); }}
       onPressOut={() => { scale.value = withSpring(1, { damping: 12, stiffness: 250 }); }}
     >
-      <LinearGradient
-        colors={gradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.actionGradient}
-      >
-        {/* Decorative circle top-right */}
-        <View style={styles.decorCircle} />
-        <View style={styles.actionIcon}>
-          <Ionicons name={icon} size={26} color="rgba(255,255,255,0.95)" />
+      <View style={[styles.actionGradient, { backgroundColor: bg }]}>
+        <View style={[styles.actionIcon, { backgroundColor: iconColor + '1A' }]}>
+          <Ionicons name={icon} size={22} color={iconColor} />
         </View>
-        <Text style={styles.actionLabel}>{label}</Text>
+        <Text style={[styles.actionLabel, { color: labelColor }]}>{label}</Text>
         <View style={styles.actionArrow}>
-          <Ionicons name="arrow-up-outline" size={14} color="rgba(255,255,255,0.5)" style={{ transform: [{ rotate: '45deg' }] }} />
+          <Ionicons name="arrow-forward-outline" size={14} color={iconColor + '80'} />
         </View>
-      </LinearGradient>
+      </View>
     </AnimatedPressable>
   );
 }
@@ -90,10 +82,10 @@ export default function Dashboard() {
   ];
 
   const quickActions = [
-    { label: 'New Survey', icon: 'clipboard-outline', gradient: gradients.qaSurvey,   route: '/drawer/new-survey' },
-    { label: 'Camera',     icon: 'camera-outline',    gradient: gradients.qaCamera,   route: '/drawer/camera?source=dashboard' },
-    { label: 'Location',   icon: 'location-outline',  gradient: gradients.qaLocation, route: '/drawer/location?source=dashboard' },
-    { label: 'Contacts',   icon: 'people-outline',    gradient: gradients.qaContacts, route: '/drawer/contacts?source=dashboard' },
+    { label: 'New Survey', icon: 'clipboard-outline', bg: '#DC6B3E10', iconColor: '#DC6B3E', labelColor: colors.textPrimary, route: '/drawer/new-survey' },
+    { label: 'Camera',     icon: 'camera-outline',    bg: '#7C6A9E10', iconColor: '#7C6A9E', labelColor: colors.textPrimary, route: '/drawer/camera?source=dashboard' },
+    { label: 'Location',   icon: 'location-outline',  bg: '#C98A2E10', iconColor: '#C98A2E', labelColor: colors.textPrimary, route: '/drawer/location?source=dashboard' },
+    { label: 'Contacts',   icon: 'people-outline',    bg: '#5A7D9A10', iconColor: '#5A7D9A', labelColor: colors.textPrimary, route: '/drawer/contacts?source=dashboard' },
   ];
 
   return (
@@ -151,7 +143,7 @@ export default function Dashboard() {
               key={i}
               label={action.label}
               icon={action.icon}
-              gradient={action.gradient}
+              bg={action.bg} iconColor={action.iconColor} labelColor={action.labelColor}
               onPress={() => router.push(action.route)}
             />
           ))}
@@ -212,7 +204,7 @@ const styles = StyleSheet.create({
     width: 280,
     height: 180,
     borderRadius: 140,
-    backgroundColor: 'rgba(0, 200, 150, 0.07)',
+    backgroundColor: 'rgba(220, 107, 62, 0.07)',
     transform: [{ scaleX: 1.5 }],
   },
   headerContent: {
@@ -257,9 +249,11 @@ const styles = StyleSheet.create({
     gap: 4,
     borderWidth: 1,
     borderColor: colors.border,
+    borderTopWidth: 1.5,
+    borderTopColor: 'rgba(255,255,255,0.3)',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
+    shadowOpacity: 0.12,
     shadowRadius: 6,
     elevation: 2,
   },
@@ -296,40 +290,27 @@ const styles = StyleSheet.create({
     width: '47.5%',
     borderRadius: radius.xl,
     overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.35,
-    shadowRadius: 14,
-    elevation: 8,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderTopWidth: 1.5,
+    borderTopColor: 'rgba(255,255,255,0.2)',
   },
   actionGradient: {
-    padding: 18,
-    height: 110,
+    padding: 16,
+    height: 100,
     justifyContent: 'space-between',
     position: 'relative',
-    overflow: 'hidden',
-  },
-  decorCircle: {
-    position: 'absolute',
-    top: -20,
-    right: -20,
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: 'rgba(255,255,255,0.08)',
   },
   actionIcon: {
-    width: 46,
-    height: 46,
-    borderRadius: 14,
-    backgroundColor: 'rgba(255,255,255,0.18)',
+    width: 36,
+    height: 36,
+    borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
   },
   actionLabel: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#FFF',
     letterSpacing: -0.2,
   },
   actionArrow: {

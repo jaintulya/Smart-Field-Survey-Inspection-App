@@ -9,7 +9,7 @@ export function Avatar({ uri, name, size = 56, showBadge }) {
   return (
     <View style={{ width: ringSize, height: ringSize, borderRadius: ringSize / 2, alignItems: 'center', justifyContent: 'center' }}>
       <LinearGradient
-        colors={['#00C896', '#00A87A', '#8B5CF6']}
+        colors={['#DC6B3E', '#B8532E', '#8B6FB8']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={{ width: ringSize, height: ringSize, borderRadius: ringSize / 2, padding: 2.5, alignItems: 'center', justifyContent: 'center' }}
@@ -19,7 +19,7 @@ export function Avatar({ uri, name, size = 56, showBadge }) {
             <Image source={{ uri }} style={{ width: size, height: size, borderRadius: size / 2 }} resizeMode="cover" />
           ) : (
             <LinearGradient
-              colors={['#00C896', '#0891B2']}
+              colors={['#DC6B3E', '#5A99C4']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={{ width: size, height: size, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center' }}
@@ -48,10 +48,10 @@ export function Avatar({ uri, name, size = 56, showBadge }) {
 const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
-    backgroundColor: '#00C896',
+    backgroundColor: '#5AAA6E',
     borderWidth: 2.5,
     borderColor: colors.base,
-    shadowColor: '#00C896',
+    shadowColor: '#5AAA6E',
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.8,
     shadowRadius: 6,

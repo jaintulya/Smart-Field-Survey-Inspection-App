@@ -14,12 +14,12 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { EmptyState } from '@/components/EmptyState';
 
 const avatarGradients = [
-  ['#38BDF8', '#0284C7'],
-  ['#8B5CF6', '#6D28D9'],
-  ['#00C896', '#00916A'],
-  ['#F59E0B', '#D97706'],
-  ['#FB7185', '#E11D48'],
-  ['#EC4899', '#BE185D'],
+  ['#DC6B3E', '#B8532E'],
+  ['#7C6A9E', '#5F4D82'],
+  ['#5A7D9A', '#3E5F78'],
+  ['#4C7A5A', '#3A6046'],
+  ['#C98A2E', '#A67022'],
+  ['#6B7280', '#4B5563'],
 ];
 
 export default function ContactsScreen() {
@@ -101,7 +101,7 @@ export default function ContactsScreen() {
 
   if (permission !== 'granted') return (
     <View style={styles.center}>
-      <LinearGradient colors={['rgba(56,189,248,0.2)', 'rgba(56,189,248,0.05)']} style={styles.permIcon}>
+      <LinearGradient colors={[colors.skyGlow, colors.skyBg]} style={styles.permIcon}>
         <Ionicons name="people-outline" size={40} color={colors.sky} />
       </LinearGradient>
       <Text style={styles.permTitle}>Contacts Access Required</Text>
@@ -274,6 +274,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.base,
     borderWidth: 1,
     borderColor: colors.border,
+    borderTopWidth: 1.5,
+    borderTopColor: 'rgba(255,255,255,0.2)',
     marginBottom: 8,
     gap: 12,
   },
