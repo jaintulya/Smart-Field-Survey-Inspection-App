@@ -104,12 +104,10 @@ export default function CameraScreen() {
 
       {/* Top bar */}
       <View style={[styles.topBar, { paddingTop: insets.top + 12 }]}>
-        <TouchableOpacity style={styles.closeBtn} onPress={() => navigation.openDrawer()}>
-          <Ionicons name="menu-outline" size={22} color="#FFF" />
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.moduleLabel} onPress={() => router.push('/drawer/(tabs)')} activeOpacity={0.7}>
-          <Ionicons name="camera-outline" size={14} color={colors.violet} />
-          <Text style={styles.moduleLabelText}>Camera</Text>
+        <TouchableOpacity onPress={() => navigation.openDrawer()} activeOpacity={0.7}>
+          <View style={{ width: 48, height: 48, borderRadius: 14, backgroundColor: `${colors.violet}25`, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="camera-outline" size={24} color={colors.violet} />
+          </View>
         </TouchableOpacity>
         <View style={{ width: 40 }} />
       </View>

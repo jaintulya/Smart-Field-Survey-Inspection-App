@@ -32,7 +32,11 @@ export default function HistoryScreen() {
   useFocusEffect(() => {});
 
   const filtered = surveys.filter(s => {
-    const matchSearch = s.site.toLowerCase().includes(search.toLowerCase()) || s.client.toLowerCase().includes(search.toLowerCase());
+    if (!s) return false;
+    const site = (s.site || '').toLowerCase();
+    const client = (s.client || '').toLowerCase();
+    const q = search.toLowerCase();
+    const matchSearch = site.includes(q) || client.includes(q);
     let matchFilter;
     if (filter === 'All') matchFilter = true;
     else if (filter === 'Draft') matchFilter = !s.submitted;

@@ -79,13 +79,12 @@ export default function LocationScreen() {
     <View style={styles.page}>
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
-        <TouchableOpacity style={styles.hamburgerBtn} onPress={() => navigation.openDrawer()}>
-          <Ionicons name="menu-outline" size={22} color={colors.textPrimary} />
-        </TouchableOpacity>
         <View style={styles.moduleRow}>
-          <View style={[styles.moduleIcon, { backgroundColor: colors.amberBg }]}>
-            <Ionicons name="location-outline" size={20} color={colors.amber} />
-          </View>
+          <TouchableOpacity onPress={() => navigation.openDrawer()} activeOpacity={0.7}>
+            <View style={[styles.moduleIcon, { backgroundColor: colors.amberBg, width: 48, height: 48, borderRadius: 14 }]}>
+              <Ionicons name="location-outline" size={24} color={colors.amber} />
+            </View>
+          </TouchableOpacity>
           <View>
             <Text style={styles.headerTitle}>Current Location</Text>
             <Text style={styles.headerSub}>
@@ -212,16 +211,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-  },
-  hamburgerBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   moduleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1 },
   moduleIcon: {

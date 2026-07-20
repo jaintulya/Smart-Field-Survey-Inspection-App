@@ -44,7 +44,10 @@ export default function ContactsScreen() {
   async function fetchContacts() {
     setRefreshing(true);
     try {
-      const { data } = await ExpoContacts.getContactsAsync({ sort: 'firstName' });
+      const { data } = await ExpoContacts.getContactsAsync({
+        sort: 'firstName',
+        fields: [ExpoContacts.Fields.Name, ExpoContacts.Fields.PhoneNumbers],
+      });
       setContacts(data || []);
     } catch (e) {}
     setRefreshing(false);
@@ -67,18 +70,25 @@ export default function ContactsScreen() {
     else router.back();
   }
 
+  function getFullName(c) {
+    return c.name || `${c.firstName || ''} ${c.lastName || ''}`.trim() || 'Unknown';
+  }
+
+  const q = search.toLowerCase();
   const filtered = contacts.filter(c => {
-    const name = `${c.firstName || ''} ${c.lastName || ''}`.toLowerCase();
-    return name.includes(search.toLowerCase());
+    if (!c) return false;
+    return getFullName(c).toLowerCase().includes(q);
   });
 
   const sections = Array.from(new Set(filtered.map(c => {
-    const letter = (c.firstName || '?')[0].toUpperCase();
+    if (!c) return '#';
+    const letter = getFullName(c)[0].toUpperCase();
     return /^[A-Z]$/.test(letter) ? letter : '#';
   }))).sort().map(letter => ({
     title: letter,
     data: filtered.filter(c => {
-      const char = (c.firstName || '?')[0].toUpperCase();
+      if (!c) return false;
+      const char = getFullName(c)[0].toUpperCase();
       return letter === '#' ? !/^[A-Z]$/.test(char) : char === letter;
     }),
   }));
@@ -106,18 +116,20 @@ export default function ContactsScreen() {
     <View style={styles.page}>
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
-        <TouchableOpacity style={styles.hamburgerBtn} onPress={() => navigation.openDrawer()}>
-          <Ionicons name="menu-outline" size={22} color={colors.textPrimary} />
-        </TouchableOpacity>
         <View style={styles.moduleRow}>
-          <View style={[styles.moduleIcon, { backgroundColor: colors.skyBg }]}>
-            <Ionicons name="people-outline" size={20} color={colors.sky} />
-          </View>
+          <TouchableOpacity onPress={() => navigation.openDrawer()} activeOpacity={0.7}>
+            <View style={[styles.moduleIcon, { backgroundColor: colors.skyBg, width: 48, height: 48, borderRadius: 14 }]}>
+              <Ionicons name="people-outline" size={24} color={colors.sky} />
+            </View>
+          </TouchableOpacity>
           <View>
             <Text style={styles.headerTitle}>Contacts</Text>
             <Text style={styles.headerSub}>{contacts.length} total contacts</Text>
           </View>
         </View>
+        <TouchableOpacity style={styles.reloadBtn} onPress={fetchContacts} activeOpacity={0.7}>
+          <Ionicons name="refresh-outline" size={20} color={colors.sky} />
+        </TouchableOpacity>
       </View>
 
       <View style={styles.body}>
@@ -149,8 +161,8 @@ export default function ContactsScreen() {
               </View>
             )}
             renderItem={({ item }) => {
-              const name = `${item.firstName || ''} ${item.lastName || ''}`.trim() || 'Unknown';
-              const initial = (item.firstName || '?')[0].toUpperCase();
+              const name = getFullName(item);
+              const initial = (name[0] || '?').toUpperCase();
               const phone = item.phoneNumbers?.[0]?.number;
               const charCode = initial.charCodeAt(0) || 0;
               const gradientIndex = charCode % avatarGradients.length;
@@ -223,16 +235,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  hamburgerBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   moduleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1 },
   moduleIcon: {
     width: 44, height: 44, borderRadius: 13,
@@ -240,8 +242,17 @@ const styles = StyleSheet.create({
   },
   headerTitle: { fontSize: 20, fontWeight: '800', color: colors.textPrimary, letterSpacing: -0.4 },
   headerSub: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
+  reloadBtn: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: colors.skyBg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 'auto',
+  },
 
-  body: { flex: 1, paddingHorizontal: spacing.lg, paddingTop: 16 },
+  body: { flex: 1, paddingHorizontal: spacing.lg, paddingTop: 16, paddingBottom: 100 },
 
   sectionHeaderWrap: {
     backgroundColor: colors.canvas,

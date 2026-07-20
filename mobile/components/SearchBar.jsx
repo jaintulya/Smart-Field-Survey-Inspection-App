@@ -1,13 +1,18 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { View, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, radius } from '@/constants/theme';
 
 export function SearchBar({ value, onChangeText, placeholder = 'Search...' }) {
+  const inputRef = useRef(null);
   const [focused, setFocused] = useState(false);
 
   return (
-    <View style={[styles.wrapper, focused && styles.wrapperFocused]}>
+    <TouchableOpacity
+      activeOpacity={1}
+      onPress={() => inputRef.current?.focus()}
+      style={[styles.wrapper, focused && styles.wrapperFocused]}
+    >
       <Ionicons
         name="search-outline"
         size={18}
@@ -15,11 +20,13 @@ export function SearchBar({ value, onChangeText, placeholder = 'Search...' }) {
         style={styles.icon}
       />
       <TextInput
+        ref={inputRef}
         style={styles.input}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
         placeholderTextColor={colors.textMuted}
+        cursorColor={colors.primary}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
       />
@@ -28,7 +35,7 @@ export function SearchBar({ value, onChangeText, placeholder = 'Search...' }) {
           <Ionicons name="close-circle" size={17} color={colors.textMuted} />
         </TouchableOpacity>
       )}
-    </View>
+    </TouchableOpacity>
   );
 }
 

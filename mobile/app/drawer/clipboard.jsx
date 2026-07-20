@@ -46,13 +46,12 @@ export default function ClipboardScreen() {
     <View style={styles.page}>
       {/* Header */}
       <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
-        <TouchableOpacity style={styles.hamburgerBtn} onPress={() => navigation.openDrawer()}>
-          <Ionicons name="menu-outline" size={22} color={colors.textPrimary} />
-        </TouchableOpacity>
         <View style={styles.moduleRow}>
-          <View style={[styles.moduleIcon, { backgroundColor: colors.primaryBg }]}>
-            <Ionicons name="clipboard-outline" size={20} color={colors.primary} />
-          </View>
+          <TouchableOpacity onPress={() => navigation.openDrawer()} activeOpacity={0.7}>
+            <View style={[styles.moduleIcon, { backgroundColor: colors.primaryBg, width: 48, height: 48, borderRadius: 14 }]}>
+              <Ionicons name="clipboard-outline" size={24} color={colors.primary} />
+            </View>
+          </TouchableOpacity>
           <View>
             <Text style={styles.headerTitle}>Clipboard</Text>
             <Text style={styles.headerSub}>Manage & paste workspace data</Text>
@@ -168,16 +167,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-  },
-  hamburgerBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   moduleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1 },
   moduleIcon: {

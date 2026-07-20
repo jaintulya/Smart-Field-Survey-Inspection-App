@@ -115,11 +115,10 @@ export default function Dashboard() {
           <View style={styles.glowBloom} />
 
           <View style={styles.headerContent}>
-            <TouchableOpacity
-              onPress={() => navigation.getParent()?.openDrawer()}
-              style={styles.menuBtn}
-            >
-              <Ionicons name="menu-outline" size={22} color={colors.textPrimary} />
+            <TouchableOpacity onPress={() => navigation.getParent()?.openDrawer()} activeOpacity={0.7}>
+              <View style={{ width: 48, height: 48, borderRadius: 14, backgroundColor: colors.primaryBg, alignItems: 'center', justifyContent: 'center' }}>
+                <Ionicons name="grid-outline" size={24} color={colors.primary} />
+              </View>
             </TouchableOpacity>
 
             <View style={styles.greetingWrap}>
@@ -130,10 +129,6 @@ export default function Dashboard() {
             </View>
 
             <View style={styles.headerRight}>
-              <TouchableOpacity style={styles.bellBtn}>
-                <Ionicons name="notifications-outline" size={20} color={colors.textSecondary} />
-                <View style={styles.bellDot} />
-              </TouchableOpacity>
               <TouchableOpacity onPress={() => router.push('/drawer/profile')}>
                 <Avatar uri={profilePicture || ''} name="Tulya Jain" size={42} showBadge />
               </TouchableOpacity>
@@ -225,16 +220,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  menuBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
   greetingWrap: { flex: 1 },
   greetingSmall: {
     fontSize: 12,
@@ -254,29 +239,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
   },
-  bellBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.border,
-    position: 'relative',
-  },
-  bellDot: {
-    position: 'absolute',
-    top: 9,
-    right: 9,
-    width: 7,
-    height: 7,
-    borderRadius: 3.5,
-    backgroundColor: colors.danger,
-    borderWidth: 1.5,
-    borderColor: colors.canvas,
-  },
-
   // Stats
   statGrid: {
     flexDirection: 'row',

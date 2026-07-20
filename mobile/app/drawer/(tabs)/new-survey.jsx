@@ -1,6 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image, Platform } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +9,7 @@ import { useSurvey } from '@/store/SurveyContext';
 import { Input } from '@/components/Input';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Card } from '@/components/Card';
+import DateTimePicker from '@react-native-community/datetimepicker';
 
 const priorities = [
   { key: 'High',   icon: 'flame-outline',    color: colors.danger,  bg: colors.dangerBg,   label: 'High Priority' },
@@ -33,6 +34,12 @@ export default function CreateSurvey() {
   const [contactName, setContactName] = useState(draftAttachments.contactName || '');
   const [step, setStep] = useState(0);
   const [showPreview, setShowPreview] = useState(false);
+  const [surveyDate, setSurveyDate] = useState(new Date());
+  const [showDatePicker, setShowDatePicker] = useState(false);
+
+  function formatDate(d) {
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
 
   useFocusEffect(() => {
     setShowPreview(false);
@@ -61,13 +68,13 @@ export default function CreateSurvey() {
     if (!validate()) { setStep(0); return; }
     addSurvey({
       site, client, description, priority,
-      date: new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      date: surveyDate.toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
       photo: photo || '', contact: contact || '', contactName: contactName || '',
       location, notes: '', submitted: true,
     });
     setSite(''); setClient(''); setDescription(''); setPriority('Medium'); setErrors({});
     setPhoto(''); setLocation(null); setContact(''); setContactName('');
-    setStep(0); setShowPreview(false);
+    setSurveyDate(new Date()); setStep(0); setShowPreview(false);
     clearDraftAttachments();
     router.replace('/drawer/(tabs)/history');
   }
@@ -76,13 +83,13 @@ export default function CreateSurvey() {
     if (!validate()) { setStep(0); return; }
     addSurvey({
       site, client, description, priority,
-      date: new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      date: surveyDate.toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
       photo: photo || '', contact: contact || '', contactName: contactName || '',
       location, notes: '',
     });
     setSite(''); setClient(''); setDescription(''); setPriority('Medium'); setErrors({});
     setPhoto(''); setLocation(null); setContact(''); setContactName('');
-    setStep(0); setShowPreview(false);
+    setSurveyDate(new Date()); setStep(0); setShowPreview(false);
     clearDraftAttachments();
     router.replace('/drawer/(tabs)/history');
   }
@@ -151,6 +158,10 @@ export default function CreateSurvey() {
                 <View style={[styles.previewPrioDot, { backgroundColor: priorities.find(p => p.key === priority).color }]} />
                 <Text style={[styles.previewValue, { color: priorities.find(p => p.key === priority).color }]}>{priority}</Text>
               </View>
+            </Card>
+            <Card style={styles.previewCard}>
+              <Text style={styles.previewLabel}>SURVEY DATE</Text>
+              <Text style={styles.previewValue}>{formatDate(surveyDate)}</Text>
             </Card>
             <Card style={styles.previewCard}>
               <Text style={styles.previewLabel}>PHOTO</Text>
@@ -235,19 +246,36 @@ export default function CreateSurvey() {
                     </TouchableOpacity>
                   ))}
                 </View>
-                <Card style={styles.dateCard}>
-                  <View style={styles.dateRow}>
-                    <View style={styles.dateIconWrap}>
-                      <Ionicons name="calendar-outline" size={20} color={colors.primary} />
+                <TouchableOpacity onPress={() => setShowDatePicker(true)} activeOpacity={0.7}>
+                  <Card style={styles.dateCard}>
+                    <View style={styles.dateRow}>
+                      <View style={styles.dateIconWrap}>
+                        <Ionicons name="calendar-outline" size={20} color={colors.primary} />
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.fieldLabelSmall}>SURVEY DATE</Text>
+                        <Text style={styles.dateValue}>{formatDate(surveyDate)}</Text>
+                      </View>
+                      <Ionicons name="chevron-down" size={16} color={colors.textMuted} />
                     </View>
-                    <View>
-                      <Text style={styles.fieldLabelSmall}>SURVEY DATE</Text>
-                      <Text style={styles.dateValue}>
-                        {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
-                      </Text>
-                    </View>
-                  </View>
-                </Card>
+                  </Card>
+                </TouchableOpacity>
+                {showDatePicker && (
+                  <DateTimePicker
+                    value={surveyDate}
+                    mode="date"
+                    display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+                    onChange={(event, selectedDate) => {
+                      setShowDatePicker(Platform.OS === 'ios');
+                      if (selectedDate) setSurveyDate(selectedDate);
+                    }}
+                  />
+                )}
+                {Platform.OS === 'ios' && showDatePicker && (
+                  <TouchableOpacity onPress={() => setShowDatePicker(false)} style={{ alignItems: 'center', paddingVertical: 8 }}>
+                    <Text style={{ fontSize: 14, fontWeight: '600', color: colors.primary }}>Done</Text>
+                  </TouchableOpacity>
+                )}
 
                 {/* Optional Attachments */}
                 <Text style={[styles.fieldLabel, { marginTop: 20 }]}>OPTIONAL MEDIA</Text>
